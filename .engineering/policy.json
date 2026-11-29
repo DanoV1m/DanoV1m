@@ -1,0 +1,11 @@
+{
+  "version": 2,
+  "heading": "## GitHub profile guidance",
+  "required_paths": [
+    "README.md",
+    "scripts/telemetry.py",
+    "scripts/visual_preview.py",
+    ".github/workflows/profile-validation.yml",
+    ".github/workflows/telemetry.yml"
+  ]
+}
