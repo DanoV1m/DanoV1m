@@ -1,0 +1,27 @@
+name: Engineering agent guard
+on:
+  push:
+    branches: ['upgrade/engineering-agent-standard-v2']
+  pull_request:
+    branches: [main, 'upgrade/engineering-agent-standard-v1']
+permissions:
+  contents: read
+jobs:
+  guard:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Guard regression tests
+        run: python3 -m unittest discover -s .engineering -p 'test_*.py' -v
+      - name: Validate proposed changes
+        env:
+          PR_BASE: ${{ github.event.pull_request.base.sha }}
+          PR_HEAD: ${{ github.event.pull_request.head.sha }}
+        run: |
+          base="${PR_BASE:-origin/main}"
+          head="${PR_HEAD:-HEAD}"
+          python3 .engineering/agent_guard.py --base "$base" --head "$head"
