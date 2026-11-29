@@ -21,3 +21,16 @@ jobs:
         env:
           PR_HEAD: ${{ github.event.pull_request.head.sha }}
         run: python3 .governance/governance.py --head "${PR_HEAD:-HEAD}"
+      - name: Replay V2 baseline checks against V1 and main
+        env:
+          PR_HEAD: ${{ github.event.pull_request.head.sha }}
+        run: python3 .governance/integration.py --head "${PR_HEAD:-HEAD}"
+  dependency-review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          persist-credentials: false
+      - name: Public dependency advisory query (OSV)
+        run: python3 .governance/dependency_review.py

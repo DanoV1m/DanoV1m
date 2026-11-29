@@ -14,7 +14,8 @@ MAX_FILES = 1000
 MAX_BLOB = 2 * 1024 * 1024
 MAX_TOTAL = 32 * 1024 * 1024
 GOV_FILES = {MANIFEST, ".governance/governance.py", ".governance/test_governance.py",
-             WORKFLOW, "docs/ENGINEERING_GOVERNANCE.md"}
+             WORKFLOW, "docs/ENGINEERING_GOVERNANCE.md", ".governance/integration.json",
+             ".governance/integration.py", ".governance/dependency_review.py"}
 REGULAR = {"100644", "100755"}
 HEX = re.compile(r"^[0-9a-f]{40}$")
 PATTERNS = {
@@ -81,6 +82,27 @@ def action_refs(text):
     return re.findall(r"(?m)^\s*(?:-\s*)?uses:\s*['\"]?([^ \t\r\n#'\"]+)", text)
 def pinned_action(ref):
     return not ref.startswith(("./", "docker://")) and "@" in ref and bool(HEX.fullmatch(ref.rsplit("@", 1)[1]))
+# Exact reviewed tag-to-commit migration. Source: official upstream commit endpoints.
+PINS = {
+    "actions/checkout@v4": "actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+    "actions/setup-node@v4": "actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020",
+    "actions/setup-python@v5": "actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065",
+    "actions/upload-artifact@v4": "actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+    "arduino/setup-arduino-cli@v2": "arduino/setup-arduino-cli@b3cda96fddef6af6c56b4c5efb5c47e2357935db",
+    "matlab-actions/setup-matlab@v3": "matlab-actions/setup-matlab@f9e43010f1ae678f7cfa0542fe2a4f60f7d1ad8d",
+    "matlab-actions/run-tests@v3": "matlab-actions/run-tests@214a16e600ef2c705a4b2dd6c0794dc6957682a9"
+}
+def pinned_text(text):
+    pattern = re.compile(r"(?m)^(\s*(?:-\s*)?uses:\s*['\"]?)([^ \t\r\n#'\"]+)")
+    return pattern.sub(lambda m: m[1] + PINS.get(m[2], m[2]), text)
+def exact_pin_migration(path, before, after):
+    if (not path.startswith(".github/workflows/") or path in {WORKFLOW, ".github/workflows/engineering-agent-guard.yml"}
+            or not regular(before) or not regular(after) or before[0] != after[0]):
+        return False
+    original = read_text(before)
+    expected = pinned_text(original)
+    return expected != original and read_text(after) == expected
+
 def changed(old, new):
     return sorted(p for p in old.keys() | new.keys() if old.get(p) != new.get(p))
 def load_manifest(head_tree):
@@ -109,7 +131,7 @@ def audit(head_ref, expected_base=None):
         if not regular(ht.get(path)):
             issue("governance-file-missing", path)
     for path in changed(bt, ht):
-        if protected(path) and (path not in GOV_FILES or path in bt):
+        if protected(path) and (path not in GOV_FILES or path in bt) and not exact_pin_migration(path, bt.get(path), ht.get(path)):
             issue("protected-baseline-change", path)
     # Verify exact candidate workflow, but only a protected external checker can
     # prevent the candidate from modifying both the script and the template.
@@ -137,7 +159,7 @@ def audit(head_ref, expected_base=None):
                 continue
             if sensitive(path):
                 issue("sensitive-path", path, rev)
-            if protected(path) and (path not in GOV_FILES or path in bt) and item != bt.get(path):
+            if protected(path) and (path not in GOV_FILES or path in bt) and item != bt.get(path) and not exact_pin_migration(path, bt.get(path), item):
                 issue("historical-control-change", path, rev)
             if not regular(item):
                 issue("nonregular-history-object", path, rev)
@@ -196,6 +218,6 @@ def main():
     except (ValueError, KeyError, TypeError, OSError, subprocess.CalledProcessError, OverflowError):
         print("RESULT: FAIL (incomplete or invalid governance evidence)")
         return 1
-EXPECTED_WORKFLOW = "name: Engineering governance\non:\n  push:\n    branches: ['upgrade/engineering-agent-standard-v3']\n  pull_request:\n    branches: ['upgrade/engineering-agent-standard-v2']\npermissions:\n  contents: read\njobs:\n  review:\n    runs-on: ubuntu-latest\n    timeout-minutes: 5\n    steps:\n      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd\n        with:\n          fetch-depth: 0\n          persist-credentials: false\n      - name: Governance regression tests\n        run: python3 -m unittest discover -s .governance -p 'test_*.py' -v\n      - name: Review baseline and incremental history\n        env:\n          PR_HEAD: ${{ github.event.pull_request.head.sha }}\n        run: python3 .governance/governance.py --head \"${PR_HEAD:-HEAD}\"\n"
+EXPECTED_WORKFLOW = "name: Engineering governance\non:\n  push:\n    branches: ['upgrade/engineering-agent-standard-v3']\n  pull_request:\n    branches: ['upgrade/engineering-agent-standard-v2']\npermissions:\n  contents: read\njobs:\n  review:\n    runs-on: ubuntu-latest\n    timeout-minutes: 5\n    steps:\n      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd\n        with:\n          fetch-depth: 0\n          persist-credentials: false\n      - name: Governance regression tests\n        run: python3 -m unittest discover -s .governance -p 'test_*.py' -v\n      - name: Review baseline and incremental history\n        env:\n          PR_HEAD: ${{ github.event.pull_request.head.sha }}\n        run: python3 .governance/governance.py --head \"${PR_HEAD:-HEAD}\"\n      - name: Replay V2 baseline checks against V1 and main\n        env:\n          PR_HEAD: ${{ github.event.pull_request.head.sha }}\n        run: python3 .governance/integration.py --head \"${PR_HEAD:-HEAD}\"\n  dependency-review:\n    runs-on: ubuntu-latest\n    timeout-minutes: 5\n    steps:\n      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd\n        with:\n          persist-credentials: false\n      - name: Public dependency advisory query (OSV)\n        run: python3 .governance/dependency_review.py\n"
 if __name__ == "__main__":
     raise SystemExit(main())

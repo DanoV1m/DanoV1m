@@ -107,6 +107,18 @@ class GovernanceTests(unittest.TestCase):
         with patch.object(g, "MAX_COMMITS", 0):
             with self.assertRaises(ValueError):
                 self.check()
+    def test_exact_pin_only_migration(self):
+        path = ".github/workflows/ci.yml"
+        text = (self.root / path).read_text()
+        self.write(path, g.pinned_text(text))
+        self.assertEqual(self.check()["findings"], [])
+    def test_pin_migration_with_other_change(self):
+        path = ".github/workflows/ci.yml"
+        self.write(path, g.pinned_text((self.root / path).read_text()) + "# unexpected change\n")
+        self.assertIn("protected-baseline-change", self.rules(self.check()))
+    def test_pin_wrong_sha(self):
+        self.write(".github/workflows/ci.yml", "steps:\n  - uses: actions/checkout@" + "a" * 40 + "\n")
+        self.assertIn("protected-baseline-change", self.rules(self.check()))
     def test_action_pin(self):
         self.assertTrue(g.pinned_action("actions/checkout@" + "a" * 40))
         self.assertFalse(g.pinned_action("actions/checkout@v4"))
