@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 216" role="img" aria-labelledby="title desc">
+<title id="title">SignalLab · Digital Signal Processing Workbench</title>
+<desc id="desc">An illustrated feature card for the browser-based signal synthesis, spectrum analysis and filtering project.</desc>
+<defs><linearGradient id="panel"><stop stop-color="#122744"/><stop offset="1" stop-color="#142b3a"/></linearGradient></defs>
+<rect x="1" y="1" width="818" height="214" rx="24" fill="url(#panel)" stroke="#3b82a9" stroke-width="2"/>
+<g font-family="system-ui, sans-serif">
+ <text x="34" y="47" fill="#7dd3fc" font-size="17" font-weight="700" letter-spacing="2">FEATURED PROJECT</text>
+ <text x="34" y="104" fill="#f0f9ff" font-size="52" font-weight="750">SignalLab</text>
+ <text x="36" y="143" fill="#dbeafe" font-size="25" font-weight="550">Digital Signal Processing Workbench</text>
+ <text x="36" y="179" fill="#bae6fd" font-size="19">Synthesize signals · analyze spectra · test filters</text>
+</g>
+<path d="M557 48H783M557 88H783M557 128H783M557 168H783M571 48V168M618 48V168M665 48V168M712 48V168M759 48V168" stroke="#24455b" stroke-width="1.3" fill="none"/>
+<path d="M553 113C575 113 580 71 600 71S625 147 645 147S670 70 692 70S718 147 740 147S766 105 787 105" stroke="#5eead4" stroke-width="4" stroke-linecap="round" fill="none"/>
+<path d="M553 113h234" stroke="#93c5fd" stroke-opacity=".55" stroke-dasharray="4 4" fill="none"/>
+</svg>

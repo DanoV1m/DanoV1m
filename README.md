@@ -7,6 +7,10 @@
 
 <img src="assets/projects-heading.svg" width="100%" alt="03 — Featured engineering projects"/>
 
+<a href="https://danov1m.github.io/SignalLab/"><img src="assets/projects/signallab.svg" width="100%" alt="SignalLab — browser-based digital signal processing workbench; opens the live demo"/></a>
+
+**SignalLab** · [Open the demo](https://danov1m.github.io/SignalLab/) · [Source and setup](https://github.com/DanoV1m/SignalLab) · [Measured filter experiment](https://github.com/DanoV1m/SignalLab/blob/main/docs/PORTFOLIO.md#measured-example--low-pass-filter)
+
 <p align="center">
 <a href="https://github.com/DanoV1m/pid-control-simulator"><img src="assets/projects/pid-simulator.svg" width="49%" alt="PID Control Simulator — Python, SciPy, Streamlit"/></a>
 <a href="https://github.com/DanoV1m/Arduino-Line-Follower-Robot"><img src="assets/projects/line-follower.svg" width="49%" alt="Autonomous Line Follower — Arduino, C++"/></a><br/>
@@ -19,7 +23,8 @@
 
 | Project | Engineering focus |
 | --- | --- |
-| [PID Control Simulator](https://github.com/DanoV1m/pid-control-simulator) · [Documented live demo](https://idan-pid-simulator.streamlit.app/) | LTI feedback, transient and frequency response |
+| [SignalLab](https://github.com/DanoV1m/SignalLab) | Signal synthesis, FFT, filtering and reproducible browser experiments |
+| [PID Control Simulator](https://github.com/DanoV1m/pid-control-simulator#running-locally) | LTI feedback, transient and frequency response |
 | [Autonomous Line Follower](https://github.com/DanoV1m/Arduino-Line-Follower-Robot) | Sensor-based navigation; experimental PID not physically retested |
 | [SmartPixelProcessor](https://github.com/DanoV1m/SmartPixelProcessor) | Intensity transformations and edge detection |
 | [EasyCharge System](https://github.com/DanoV1m/EasyCharge-System) | Educational EV charging simulator, not a production service |
