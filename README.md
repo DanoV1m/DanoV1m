@@ -11,7 +11,8 @@
 <a href="https://github.com/DanoV1m/pid-control-simulator"><img src="assets/projects/pid-simulator.svg" width="49%" alt="PID Control Simulator — Python, SciPy, Streamlit"/></a>
 <a href="https://github.com/DanoV1m/Arduino-Line-Follower-Robot"><img src="assets/projects/line-follower.svg" width="49%" alt="Autonomous Line Follower — Arduino, C++"/></a><br/>
 <a href="https://github.com/DanoV1m/SmartPixelProcessor"><img src="assets/projects/smartpixel.svg" width="49%" alt="SmartPixelProcessor — MATLAB"/></a>
-<a href="https://github.com/DanoV1m/EasyCharge-System"><img src="assets/projects/easycharge.svg" width="49%" alt="EasyCharge System — C"/></a>
+<a href="https://github.com/DanoV1m/EasyCharge-System"><img src="assets/projects/easycharge.svg" width="49%" alt="EasyCharge System — C"/></a><br/>
+<a href="https://github.com/DanoV1m/SignalLab"><img src="assets/projects/signallab.svg" width="49%" alt="SignalLab — digital signal processing workbench"/></a>
 </p>
 
 <details>
@@ -23,6 +24,7 @@
 | [Autonomous Line Follower](https://github.com/DanoV1m/Arduino-Line-Follower-Robot) | Sensor-based navigation; experimental PID not physically retested |
 | [SmartPixelProcessor](https://github.com/DanoV1m/SmartPixelProcessor) | Intensity transformations and edge detection |
 | [EasyCharge System](https://github.com/DanoV1m/EasyCharge-System) | Educational EV charging simulator, not a production service |
+| [SignalLab](https://github.com/DanoV1m/SignalLab) · [Open the demo](https://danov1m.github.io/SignalLab/) · [Measured filter experiment](https://github.com/DanoV1m/SignalLab/blob/main/docs/PORTFOLIO.md#measured-example--low-pass-filter) | Signal synthesis, FFT analysis, digital filtering and reproducible virtual labs |
 
 Card graphics are illustrations, not measured results or screenshots.
 
