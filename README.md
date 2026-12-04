@@ -1,9 +1,9 @@
 <p align="center"><img src="assets/engineering-banner.svg" width="100%" alt="Idan Vimenetz — Electrical &amp; Electronics Engineering Student"/></p>
 <p align="center"><img src="assets/typing-header.svg" width="75%" alt="Design, build, simulate, validate"/> <a href="https://linkedin.com/in/idan-vimenetz"><img src="assets/linkedin-button.svg" width="23%" alt="Connect on LinkedIn"/></a></p>
 
-<img src="assets/system-overview.svg" width="100%" alt="Building, simulating and implementing engineering solutions that connect mathematical models, software and real-world hardware. Tech focus: Control Systems, Embedded, DSP, Simulation, IoT, Software."/>
+Electrical & Electronics Engineering student building control, DSP, and embedded systems. Explore the projects below to see a browser-based signal lab, a control simulator, and an Arduino robot.
 
-<img src="assets/tech-stack.svg" width="100%" alt="Technology stack: C, C++, Python, MATLAB, Arduino, React, TypeScript, Firebase, Git"/>
+<img src="assets/system-overview.svg" width="100%" alt="Building, simulating and implementing engineering solutions that connect mathematical models, software and real-world hardware. Tech focus: Control Systems, Embedded, DSP, Simulation, IoT, Software."/>
 
 <img src="assets/projects-heading.svg" width="100%" alt="03 — Featured engineering projects"/>
 
@@ -14,6 +14,8 @@
 <a href="https://github.com/DanoV1m/EasyCharge-System"><img src="assets/projects/easycharge.svg" width="49%" alt="EasyCharge System — C"/></a><br/>
 <a href="https://github.com/DanoV1m/SignalLab"><img src="assets/projects/signallab.svg" width="49%" alt="SignalLab — digital signal processing workbench"/></a>
 </p>
+
+<img src="assets/tech-stack.svg" width="100%" alt="Technology stack: C, C++, Python, MATLAB, Arduino, React, TypeScript, Firebase, Git"/>
 
 <details>
 <summary>Project details, live demo and validation notes</summary>
