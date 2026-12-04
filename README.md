@@ -24,8 +24,8 @@ Electrical & Electronics Engineering student building control, DSP, and embedded
 | --- | --- |
 | [PID Control Simulator](https://github.com/DanoV1m/pid-control-simulator) · [Documented live demo](https://idan-pid-simulator.streamlit.app/) | LTI feedback, transient and frequency response |
 | [Autonomous Line Follower](https://github.com/DanoV1m/Arduino-Line-Follower-Robot) | Sensor-based navigation; experimental PID not physically retested |
-| [SmartPixelProcessor](https://github.com/DanoV1m/SmartPixelProcessor) | Intensity transformations and edge detection |
-| [EasyCharge System](https://github.com/DanoV1m/EasyCharge-System) | Educational EV charging simulator, not a production service |
+| [SmartPixelProcessor](https://github.com/DanoV1m/SmartPixelProcessor) · [Offline Image Lab](https://github.com/DanoV1m/SmartPixelProcessor#interactive-image-lab) | Intensity transformations and edge detection |
+| [EasyCharge System](https://github.com/DanoV1m/EasyCharge-System) · [Offline Station Lab](https://github.com/DanoV1m/EasyCharge-System#interactive-station-lab) | Educational EV charging simulator, not a production service |
 | [SignalLab](https://github.com/DanoV1m/SignalLab) · [Open the demo](https://danov1m.github.io/SignalLab/) · [Measured filter experiment](https://github.com/DanoV1m/SignalLab/blob/main/docs/PORTFOLIO.md#measured-example--low-pass-filter) | Signal synthesis, FFT analysis, digital filtering and reproducible virtual labs |
 
 Card graphics are illustrations, not measured results or screenshots.
