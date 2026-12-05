@@ -1,9 +1,9 @@
 name: Profile validation
 on:
+  push:
+    branches: [main]
   pull_request:
     branches: [main]
-  push:
-    branches: [upgrade/profile-command-center, upgrade/profile-command-center-v2]
 permissions:
   contents: read
 jobs:
@@ -17,7 +17,7 @@ jobs:
       - name: Offline tests and SVG validation
         run: python3 scripts/telemetry.py --test
       - name: Live telemetry smoke test (read-only, no publishing)
-        if: github.repository == 'DanoV1m/DanoV1m' && (github.ref == 'refs/heads/upgrade/profile-command-center' || github.ref == 'refs/heads/upgrade/profile-command-center-v2' || (github.event.pull_request.head.repo.full_name == github.repository && (github.event.pull_request.head.ref == 'upgrade/profile-command-center' || github.event.pull_request.head.ref == 'upgrade/profile-command-center-v2')))
+        if: github.repository == 'DanoV1m/DanoV1m' && github.event_name == 'push' && github.ref == 'refs/heads/main'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |

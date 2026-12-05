@@ -139,7 +139,8 @@ def check_assets(root):
     for path in re.findall(r'src="((?:assets|generated)/[^"]+)"', readme):
         assert (root/path).is_file(), path
     assert "volteach" not in readme.lower(), "Pending security review"
-    assert "spotify-pending.svg" in readme
+    assert "spotify-pending" not in readme.lower(), "Remove WIP Spotify placeholder"
+    assert "computer-architecture-ai-tutor.svg" in readme
 
 
 def self_test():
