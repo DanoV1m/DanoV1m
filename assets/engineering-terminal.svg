@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="236" viewBox="0 0 900 236" role="img">
+  <title>Engineering Terminal Dossier — Idan Vimenetz</title>
+  <defs>
+    <linearGradient id="term-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#080E18"/>
+      <stop offset="0.65" stop-color="#10263F"/>
+      <stop offset="1" stop-color="#0B1524"/>
+    </linearGradient>
+    <filter id="term-glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="2.5" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <rect x="1" y="1" width="898" height="234" rx="12" fill="url(#term-bg)" stroke="#28567B" stroke-width="1.5"/>
+  <path d="M8 23V8H32 M868 8H892V23 M8 213V228H32 M868 228H892V213" fill="none" stroke="#38BDF8" stroke-width="1.8" opacity="0.9"/>
+
+  <!-- Terminal Top Bar -->
+  <rect x="2" y="2" width="896" height="34" rx="11" fill="#091322"/>
+  <line x1="2" y1="36" x2="898" y2="36" stroke="#1E4160" stroke-width="1"/>
+  <circle cx="22" cy="19" r="5" fill="#EF4444" opacity="0.9"/>
+  <circle cx="39" cy="19" r="5" fill="#F59E0B" opacity="0.9"/>
+  <circle cx="56" cy="19" r="5" fill="#10B981" opacity="0.9"/>
+  <text x="76" y="23" font-family="Consolas, 'Courier New', monospace" font-size="12.5" fill="#94A3B8">idan@ruppin-lab:~$ cat engineering_dossier.json</text>
+
+  <!-- Pulsing Status Indicator -->
+  <circle cx="742" cy="19" r="4.5" fill="#10B981" filter="url(#term-glow)">
+    <animate attributeName="opacity" values="1;0.25;1" dur="2.2s" repeatCount="indefinite"/>
+  </circle>
+  <text x="754" y="23" font-family="Consolas, 'Courier New', monospace" font-size="11.5" fill="#34D399" font-weight="700">ONLINE // BUILDING</text>
+
+  <!-- Left Column: Spec Dossier -->
+  <text x="24" y="64" font-family="Consolas, 'Courier New', monospace" font-size="13" fill="#67E8F9" font-weight="700">ROLE</text>
+  <text x="148" y="64" font-family="Consolas, 'Courier New', monospace" font-size="13" fill="#F1F5F9">Electrical &amp; Electronics Engineering Student (Ruppin)</text>
+
+  <text x="24" y="90" font-family="Consolas, 'Courier New', monospace" font-size="13" fill="#67E8F9" font-weight="700">CORE FOCUS</text>
+  <text x="148" y="90" font-family="Consolas, 'Courier New', monospace" font-size="13" fill="#CBD5E1">Control Systems · DSP · Embedded C/C++ · Computer Arch</text>
+
+  <text x="24" y="116" font-family="Consolas, 'Courier New', monospace" font-size="13" fill="#67E8F9" font-weight="700">TOOLCHAIN</text>
+  <text x="148" y="116" font-family="Consolas, 'Courier New', monospace" font-size="13" fill="#CBD5E1">C11 (ASan/UBSan) · Python/SciPy · MATLAB · TypeScript</text>
+
+  <text x="24" y="142" font-family="Consolas, 'Courier New', monospace" font-size="13" fill="#67E8F9" font-weight="700">HARDWARE</text>
+  <text x="148" y="142" font-family="Consolas, 'Courier New', monospace" font-size="13" fill="#CBD5E1">Arduino · Sensors &amp; PWM · FPGA &amp; MIPS Pipeline Labs</text>
+
+  <text x="24" y="168" font-family="Consolas, 'Courier New', monospace" font-size="13" fill="#67E8F9" font-weight="700">METHODOLOGY</text>
+  <text x="148" y="168" font-family="Consolas, 'Courier New', monospace" font-size="13" fill="#CBD5E1">Math Modeling → Simulation → Automated CI → Verification</text>
+
+  <text x="24" y="198" font-family="Consolas, 'Courier New', monospace" font-size="13" fill="#38BDF8" font-weight="700">STATUS</text>
+  <rect x="146" y="182" width="320" height="24" rx="6" fill="#102C44" stroke="#2D6A94"/>
+  <text x="158" y="198" font-family="Consolas, 'Courier New', monospace" font-size="12" fill="#BAE6FD" font-weight="600">Open to Embedded / Systems Student Roles</text>
+
+  <!-- Right Column: Animated Oscilloscope Widget -->
+  <g transform="translate(612 52)">
+    <rect x="0" y="0" width="264" height="158" rx="8" fill="#07111E" stroke="#28567B" stroke-width="1.2"/>
+    <text x="12" y="20" font-family="Consolas, 'Courier New', monospace" font-size="11" fill="#67E8F9" font-weight="700">CH1: SIGNAL // LIVE TRACE</text>
+    <text x="206" y="20" font-family="Consolas, 'Courier New', monospace" font-size="10.5" fill="#34D399">1.0 kHz</text>
+
+    <!-- Grid lines -->
+    <path d="M12 42H252 M12 72H252 M12 102H252 M12 132H252" stroke="#18344E" stroke-width="0.8"/>
+    <path d="M52 32V142 M92 32V142 M132 32V142 M172 32V142 M212 32V142" stroke="#18344E" stroke-width="0.8"/>
+    <line x1="12" y1="87" x2="252" y2="87" stroke="#33587A" stroke-dasharray="4 4"/>
+
+    <!-- Background reference square wave -->
+    <path d="M12 115 H42 V59 H72 V115 H102 V59 H132 V115 H162 V59 H192 V115 H222 V59 H252" fill="none" stroke="#1D4ED8" stroke-width="1.5" opacity="0.55"/>
+
+    <!-- Animated glowing damped/modulated sine trace -->
+    <path d="M12,87 C24,42 36,42 48,87 C60,132 72,132 84,87 C96,42 108,42 120,87 C132,132 144,132 156,87 C168,42 180,42 192,87 C204,132 216,132 228,87 C236,57 244,57 252,87" fill="none" stroke="#22D3EE" stroke-width="2.4" filter="url(#term-glow)" stroke-dasharray="14 8">
+      <animate attributeName="stroke-dashoffset" values="0;-44" dur="1.8s" repeatCount="indefinite"/>
+    </path>
+
+    <text x="12" y="150" font-family="Consolas, 'Courier New', monospace" font-size="10" fill="#94A3B8">TRIGGER: AUTO · TIMEBASE: 250us/div</text>
+  </g>
+</svg>

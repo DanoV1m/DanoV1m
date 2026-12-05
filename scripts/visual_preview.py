@@ -18,7 +18,7 @@ for block in re.split(r"\n\s*\n", readme):
     rendered = []
     for tag in tags:
         if tag.startswith("<img"):
-            tag = re.sub(r'src="([^"]+)"', lambda m: 'src="' + (root/m[1]).as_uri() + '"', tag)
+            tag = re.sub(r'src="([^"]+)"', lambda m: 'src="' + (m[1] if m[1].startswith(("http://", "https://")) else (root/m[1]).as_uri()) + '"', tag)
             tag = re.sub(r'width="([0-9]+)%"', r'style="width:\1%"', tag)
         rendered.append(tag)
     rows.append("<div class='row'>" + "".join(rendered) + "</div>")

@@ -68,6 +68,62 @@ def svg(title, h, body):
             + body + '</svg>\n')
 
 
+def compute_activity_metrics(weeks):
+    ordered = sorted(
+        (d for w in weeks for d in w["contributionDays"]),
+        key=lambda d: d["date"],
+    )
+    counts = [d["contributionCount"] for d in ordered]
+    longest_streak = 0
+    run = 0
+    for c in counts:
+        if c > 0:
+            run += 1
+            if run > longest_streak:
+                longest_streak = run
+        else:
+            run = 0
+
+    current_streak = 0
+    idx = len(counts) - 1
+    if idx >= 0 and counts[idx] == 0:
+        idx -= 1
+    while idx >= 0 and counts[idx] > 0:
+        current_streak += 1
+        idx -= 1
+
+    peak_day = max(counts) if counts else 0
+    last_30 = counts[-30:]
+    return {
+        "current_streak": current_streak,
+        "longest_streak": longest_streak,
+        "peak_day": peak_day,
+        "last_30": last_30,
+    }
+
+
+def render_sparkline(counts, x0=650, y0=114, width=224, height=40):
+    if not counts:
+        return ""
+    peak = max(1, max(counts))
+    n = len(counts)
+    step = width / max(1, n - 1)
+    pts = []
+    for i, c in enumerate(counts):
+        px = x0 + (i * step if n > 1 else width / 2)
+        py = y0 + height - (height * c / peak)
+        pts.append((px, py))
+    poly = " ".join(f"{px:.1f},{py:.1f}" for px, py in pts)
+    area = f"{x0:.1f},{y0 + height:.1f} " + poly + f" {pts[-1][0]:.1f},{y0 + height:.1f}"
+    last_x, last_y = pts[-1]
+    return (
+        f'<rect x="{x0-8}" y="{y0-6}" width="{width+16}" height="{height+14}" rx="6" fill="#081220" stroke="#1E4160" stroke-width="1"/>'
+        f'<polygon points="{area}" fill="#22D3EE" opacity="0.14"/>'
+        f'<polyline points="{poly}" fill="none" stroke="#22D3EE" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>'
+        f'<circle cx="{last_x:.1f}" cy="{last_y:.1f}" r="3" fill="#67E8F9"/>'
+    )
+
+
 def render(data, date):
     weeks = data["calendar"]["weeks"]
     if not 1 <= len(weeks) <= 54:
@@ -83,11 +139,31 @@ def render(data, date):
     maximum = max(1, max(n for _, _, n in days))
     color = lambda n: COLORS[0 if n == 0 else min(4, 1 + int(3 * math.log1p(n) / math.log1p(maximum)))]
     stamp = f"Updated {date} UTC"
+
+    metrics = compute_activity_metrics(weeks)
     stats = text(22, 30, "04 // DEVELOPMENT TELEMETRY", 16, "#67E8F9", "bold")
-    for i, (label, value) in enumerate([("Repositories", data["repos"]), ("Stars", data["stars"]), ("Forks", data["forks"]), ("Calendar contributions", data["calendar"]["totalContributions"])]):
+    for i, (label, value) in enumerate([
+        ("Repositories", data["repos"]),
+        ("Stars", data["stars"]),
+        ("Forks", data["forks"]),
+        ("Calendar contributions", data["calendar"]["totalContributions"]),
+    ]):
         x = 22 + i * 220
         stats += text(x, 69, value, 27, "#F1F5F9", "bold") + text(x, 91, label, 12, "#94A3B8")
-    stats += text(22, 119, stamp, 11, "#94A3B8")
+
+    stats += '<line x1="22" y1="104" x2="878" y2="104" stroke="#1E3A5F" stroke-width="1"/>'
+    for i, (label, value) in enumerate([
+        ("Current streak", f"{metrics['current_streak']}d"),
+        ("Longest streak", f"{metrics['longest_streak']}d"),
+        ("Peak day", f"{metrics['peak_day']}"),
+    ]):
+        x = 22 + i * 205
+        stats += text(x, 136, value, 22, "#67E8F9", "bold") + text(x, 156, label, 12, "#94A3B8")
+
+    stats += render_sparkline(metrics["last_30"])
+    stats += text(642, 166, "30-day activity sparkline", 11, "#94A3B8")
+    stats += text(22, 182, stamp + " · Live GraphQL telemetry", 11, "#94A3B8")
+
     items = sorted(((k, v) for k, v in data["langs"].items() if v > 0), key=lambda x: (-x[1], x[0]))
     total = sum(v for _, v in items)
     lang = text(22, 30, "04 // TOP LANGUAGES / REPOSITORY BYTES", 16, "#67E8F9", "bold")
@@ -124,7 +200,7 @@ def render(data, date):
     path = "M" + " L".join(f"{x},{y}" for x,y in points)
     snake += f'<path id="route" d="{path}" fill="none" stroke="#7DD3FC" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" pathLength="100" stroke-dasharray="5 95" stroke-dashoffset="5"><animate attributeName="stroke-dashoffset" values="5;-100" dur="25s" repeatCount="indefinite"/></path>'
     snake += text(22, 174, stamp + " · Animated path over actual contribution cells", 11, "#94A3B8")
-    return dict(zip(NAMES, [svg("Public repository statistics", 138, stats), svg("Public languages", 148, lang), svg("Contribution landscape", 243, iso), svg("Contribution snake", 190, snake)]))
+    return dict(zip(NAMES, [svg("Public repository statistics", 198, stats), svg("Public languages", 148, lang), svg("Contribution landscape", 243, iso), svg("Contribution snake", 190, snake)]))
 
 
 def check_assets(root):
@@ -141,6 +217,7 @@ def check_assets(root):
     assert "volteach" not in readme.lower(), "Pending security review"
     assert "spotify-pending" not in readme.lower(), "Remove WIP Spotify placeholder"
     assert "computer-architecture-ai-tutor.svg" in readme
+    assert "engineering-terminal.svg" in readme
 
 
 def self_test():
@@ -151,6 +228,10 @@ def self_test():
     for content in outputs.values():
         ET.fromstring(content)
         assert "2026-01-05" in content
+    assert "Current streak" in outputs["github-stats"]
+    assert "Longest streak" in outputs["github-stats"]
+    assert "Peak day" in outputs["github-stats"]
+    assert "<polyline" in outputs["github-stats"]
     assert "Test &amp; More" in outputs["top-languages"]
     assert "60.0%" in outputs["top-languages"]
     assert "<animate" in outputs["contribution-snake"]

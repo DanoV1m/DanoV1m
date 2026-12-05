@@ -5,6 +5,8 @@ Electrical & Electronics Engineering student building control, DSP, embedded, an
 
 <img src="assets/system-overview.svg" width="100%" alt="Building, simulating and implementing engineering solutions that connect mathematical models, software and real-world hardware. Tech focus: Control Systems, Embedded, DSP, Simulation, IoT, Software."/>
 
+<img src="assets/engineering-terminal.svg" width="100%" alt="Engineering Terminal Dossier — Live status, hardware/software toolchain and oscilloscope trace"/>
+
 <img src="assets/projects-heading.svg" width="100%" alt="03 — Featured engineering projects"/>
 
 <p align="center">
@@ -14,6 +16,13 @@ Electrical & Electronics Engineering student building control, DSP, embedded, an
 <a href="https://github.com/DanoV1m/EasyCharge-System"><img src="assets/projects/easycharge.svg" width="49%" alt="EasyCharge System — C"/></a><br/>
 <a href="https://github.com/DanoV1m/SignalLab"><img src="assets/projects/signallab.svg" width="49%" alt="SignalLab — digital signal processing workbench"/></a>
 <a href="https://github.com/DanoV1m/computer-architecture-ai-tutor"><img src="assets/projects/computer-architecture-ai-tutor.svg" width="49%" alt="Computer Architecture AI Tutor — Next.js, TypeScript, MIPS"/></a>
+</p>
+
+<p align="center">
+  <a href="https://danov1m.github.io/SignalLab/"><img src="https://img.shields.io/badge/Live_Lab-SignalLab_DSP-0891B2?style=for-the-badge&logo=googlechrome&logoColor=white" alt="SignalLab Live Demo"/></a>
+  <a href="https://idan-pid-simulator.streamlit.app/"><img src="https://img.shields.io/badge/Live_App-PID_Simulator-2563EB?style=for-the-badge&logo=streamlit&logoColor=white" alt="PID Simulator Live App"/></a>
+  <a href="https://github.com/DanoV1m/EasyCharge-System#interactive-station-lab"><img src="https://img.shields.io/badge/Offline_Lab-EasyCharge_C11-1E3A5F?style=for-the-badge&logo=c&logoColor=white" alt="EasyCharge Offline Lab"/></a>
+  <a href="https://github.com/DanoV1m/SmartPixelProcessor#interactive-image-lab"><img src="https://img.shields.io/badge/Offline_Lab-SmartPixel_DSP-0E7490?style=for-the-badge&logo=octave&logoColor=white" alt="SmartPixel Offline Lab"/></a>
 </p>
 
 <img src="assets/tech-stack.svg" width="100%" alt="Technology stack: C, C++, Python, MATLAB, Arduino, React, TypeScript, Firebase, Git"/>
