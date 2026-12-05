@@ -1,7 +1,7 @@
 <p align="center"><img src="assets/engineering-banner.svg" width="100%" alt="Idan Vimenetz — Electrical &amp; Electronics Engineering Student"/></p>
 <p align="center"><img src="assets/typing-header.svg" width="75%" alt="Design, build, simulate, validate"/> <a href="https://linkedin.com/in/idan-vimenetz"><img src="assets/linkedin-button.svg" width="23%" alt="Connect on LinkedIn"/></a></p>
 
-Electrical & Electronics Engineering student building control, DSP, embedded, and computer-architecture systems. Explore the projects below—from a browser-based signal lab and control simulator to a C11 charging simulator and MIPS architecture tutor.
+Electrical & Electronics Engineering student building control, DSP, embedded, and computer-architecture systems. Explore the projects below—from a browser-based signal lab and control simulator to a C11 charging simulator, MIPS architecture tutor, and full-stack EE student portal.
 
 <img src="assets/system-overview.svg" width="100%" alt="Building, simulating and implementing engineering solutions that connect mathematical models, software and real-world hardware. Tech focus: Control Systems, Embedded, DSP, Simulation, IoT, Software."/>
 
@@ -15,10 +15,12 @@ Electrical & Electronics Engineering student building control, DSP, embedded, an
 <a href="https://github.com/DanoV1m/SmartPixelProcessor"><img src="assets/projects/smartpixel.svg" width="49%" alt="SmartPixelProcessor — MATLAB"/></a>
 <a href="https://github.com/DanoV1m/EasyCharge-System"><img src="assets/projects/easycharge.svg" width="49%" alt="EasyCharge System — C"/></a><br/>
 <a href="https://github.com/DanoV1m/SignalLab"><img src="assets/projects/signallab.svg" width="49%" alt="SignalLab — digital signal processing workbench"/></a>
-<a href="https://github.com/DanoV1m/computer-architecture-ai-tutor"><img src="assets/projects/computer-architecture-ai-tutor.svg" width="49%" alt="Computer Architecture AI Tutor — Next.js, TypeScript, MIPS"/></a>
+<a href="https://github.com/DanoV1m/computer-architecture-ai-tutor"><img src="assets/projects/computer-architecture-ai-tutor.svg" width="49%" alt="Computer Architecture AI Tutor — Next.js, TypeScript, MIPS"/></a><br/>
+<a href="https://github.com/DanoV1m/volteach-portal"><img src="assets/projects/volteach.svg" width="49%" alt="VOLTEACH — Electrical Engineering Student Portal"/></a>
 </p>
 
 <p align="center">
+  <a href="https://volteach-portal.web.app"><img src="https://img.shields.io/badge/Live_Portal-VOLTEACH-F59E0B?style=for-the-badge&logo=firebase&logoColor=white" alt="VOLTEACH Live Portal"/></a>
   <a href="https://danov1m.github.io/SignalLab/"><img src="https://img.shields.io/badge/Live_Lab-SignalLab_DSP-0891B2?style=for-the-badge&logo=googlechrome&logoColor=white" alt="SignalLab Live Demo"/></a>
   <a href="https://idan-pid-simulator.streamlit.app/"><img src="https://img.shields.io/badge/Live_App-PID_Simulator-2563EB?style=for-the-badge&logo=streamlit&logoColor=white" alt="PID Simulator Live App"/></a>
   <a href="https://github.com/DanoV1m/EasyCharge-System#interactive-station-lab"><img src="https://img.shields.io/badge/Offline_Lab-EasyCharge_C11-1E3A5F?style=for-the-badge&logo=c&logoColor=white" alt="EasyCharge Offline Lab"/></a>
@@ -38,6 +40,7 @@ Electrical & Electronics Engineering student building control, DSP, embedded, an
 | [EasyCharge System](https://github.com/DanoV1m/EasyCharge-System) · [Offline Station Lab](https://github.com/DanoV1m/EasyCharge-System#interactive-station-lab) | Educational C11 EV charging simulator (BST, FIFO queues, ASan/UBSan verified) |
 | [SignalLab](https://github.com/DanoV1m/SignalLab) · [Open the demo](https://danov1m.github.io/SignalLab/) · [Measured filter experiment](https://github.com/DanoV1m/SignalLab/blob/main/docs/PORTFOLIO.md#measured-example--low-pass-filter) | Signal synthesis, FFT analysis, digital filtering and reproducible virtual labs |
 | [Computer Architecture AI Tutor](https://github.com/DanoV1m/computer-architecture-ai-tutor) | MIPS assembly, 5-stage pipeline visualization, hazard analysis and Next.js AI study coach |
+| [VOLTEACH](https://github.com/DanoV1m/volteach-portal) · [Live portal](https://volteach-portal.web.app) | 13+ EE syllabi, circuit/signal calculators, KaTeX formula notebook, exam simulator and server-proxied AI explainer |
 
 Card graphics are illustrations, not measured results or screenshots.
 

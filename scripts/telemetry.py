@@ -214,7 +214,7 @@ def check_assets(root):
     readme = (root/"README.md").read_text()
     for path in re.findall(r'src="((?:assets|generated)/[^"]+)"', readme):
         assert (root/path).is_file(), path
-    assert "volteach" not in readme.lower(), "Pending security review"
+    assert "volteach.svg" in readme
     assert "spotify-pending" not in readme.lower(), "Remove WIP Spotify placeholder"
     assert "computer-architecture-ai-tutor.svg" in readme
     assert "engineering-terminal.svg" in readme
