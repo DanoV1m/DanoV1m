@@ -3,6 +3,10 @@
 
 Electrical & Electronics Engineering student building control, DSP, embedded, and computer-architecture systems. Explore the projects below—from a browser-based signal lab and control simulator to a C11 charging simulator, MIPS architecture tutor, and full-stack EE student portal.
 
+**Open to student roles** in electrical engineering, hardware, DSP, control, and embedded systems — [connect on LinkedIn](https://linkedin.com/in/idan-vimenetz).
+
+<p align="center"><a href="https://visitorbadge.io/status?path=https%3A%2F%2Fgithub.com%2FDanoV1m"><img src="https://api.visitorbadge.io/api/visitors?path=https%3A%2F%2Fgithub.com%2FDanoV1m&label=Profile%20views&labelColor=%231E3A5F&countColor=%230891B2&style=flat" alt="Profile views"/></a></p>
+
 <img src="assets/system-overview.svg" width="100%" alt="Building, simulating and implementing engineering solutions that connect mathematical models, software and real-world hardware. Tech focus: Control Systems, Embedded, DSP, Simulation, IoT, Software."/>
 
 <img src="assets/engineering-terminal.svg" width="100%" alt="Engineering Terminal Dossier — Live status, hardware/software toolchain and oscilloscope trace"/>
